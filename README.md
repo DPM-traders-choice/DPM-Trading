@@ -75,75 +75,97 @@ npm run lint     # Run ESLint (eslint CLI, not next lint)
 
 ## Project Structure
 
+Route groups follow Next.js 16 App Router conventions — every leaf dir with no explicit note holds its own `page.tsx` (+ optional `layout.tsx`).
+
 ```
 dpm/
 ├── app/
-│   ├── (pages)
-│   │   ├── page.tsx                  # Homepage
-│   │   ├── about-us/
-│   │   │   ├── about-dpm/
-│   │   │   ├── contact-us/
-│   │   │   ├── complaints/
-│   │   │   ├── faqs/
-│   │   │   └── legal-documents/
-│   │   ├── trading/
-│   │   │   ├── instruments/
-│   │   │   ├── account-types/
-│   │   │   ├── mt5/
-│   │   │   ├── advantages/
-│   │   │   ├── calendar/
-│   │   │   ├── deposits-withdrawals/
-│   │   │   └── overnight-fees/
-│   │   ├── promotions/
-│   │   │   └── welcome-bonus/        # Content editable from admin
-│   │   ├── partners/
-│   │   │   ├── partner/
-│   │   │   └── create-your-bonus/
-│   │   ├── copy-trading/
+│   ├── page.tsx                       # Homepage
+│   ├── layout.tsx                     # Root layout — fonts, SiteShell, RefTracker
+│   ├── globals.css                    # Tailwind v4 entry (@theme inline tokens)
+│   │
+│   ├── about-us/
+│   │   ├── about-dpm/
+│   │   ├── contact-us/
+│   │   ├── complaints/
+│   │   ├── faqs/
+│   │   └── legal-documents/
+│   │
+│   ├── trading/
+│   │   ├── instruments/
+│   │   ├── account-types/
+│   │   ├── mt5/
+│   │   ├── advantages/
+│   │   ├── calendar/
+│   │   ├── deposits-withdrawals/
+│   │   └── overnight-fees/
+│   │
+│   ├── promotions/
+│   │   └── welcome-bonus/             # Content editable live from /admin/bonus-content
+│   │
+│   ├── partners/
 │   │   ├── partner/
-│   │   └── telegram/
+│   │   └── create-your-bonus/
+│   ├── partner/
+│   ├── copy-trading/
+│   ├── telegram/
 │   │
-│   ├── admin/                        # Admin panel (auth-protected)
-│   │   ├── login/
-│   │   ├── page.tsx                  # Dashboard — social traffic analytics
-│   │   ├── announcements/            # Manage marquee announcements
-│   │   └── bonus-content/            # Edit welcome bonus page content
+│   ├── admin/                         # Auth-protected panel (middleware-gated)
+│   │   ├── page.tsx                   # Dashboard — social traffic analytics
+│   │   ├── login/                     # Email + password form
+│   │   ├── announcements/             # CRUD for marquee announcements
+│   │   └── bonus-content/             # Live-preview editor
 │   │
-│   ├── api/
+│   ├── api/                           # Route handlers (route.ts)
 │   │   ├── admin/
-│   │   │   ├── login/                # POST — set admin_session cookie
-│   │   │   └── logout/               # POST — clear cookie
-│   │   ├── announcements/            # CRUD for announcements (Neon DB)
-│   │   ├── track/                    # GET/POST social traffic counters (Neon DB)
-│   │   ├── bonus-content/            # GET/PUT welcome bonus content (Neon DB)
-│   │   ├── bonus-submission/         # POST — sends bonus form to Telegram
-│   │   ├── contact-submission/       # POST — sends contact form to Telegram
-│   │   └── telegram-setup/           # Utility to verify Telegram bot setup
+│   │   │   ├── login/                 # POST — sets admin_session cookie
+│   │   │   └── logout/                # POST — clears cookie
+│   │   ├── announcements/             # CRUD → Neon
+│   │   ├── track/                     # GET/POST social traffic counters → Neon
+│   │   ├── bonus-content/             # GET/PUT welcome bonus content → Neon
+│   │   ├── bonus-submission/          # POST → Telegram
+│   │   ├── contact-submission/        # POST → Telegram
+│   │   └── telegram-setup/            # GET — verify bot config
 │   │
-│   ├── components/
-│   │   ├── SiteShell.tsx             # Wraps Header + Footer; excluded on /admin
+│   ├── components/                    # Shared client/server components
+│   │   ├── SiteShell.tsx              # Header + Footer wrapper, excluded on /admin
 │   │   ├── Header.tsx
 │   │   ├── Footer.tsx
-│   │   ├── AnnouncementBar.tsx       # Marquee sub-header (scrollY > 50)
-│   │   ├── LoadingScreen.tsx         # Candle animation on page load
-│   │   ├── RefTracker.tsx            # Captures ?ref= query for social tracking
+│   │   ├── AnnouncementBar.tsx        # Marquee, appears at scrollY > 50
+│   │   ├── LoadingScreen.tsx          # Candle-chart loading animation
+│   │   ├── RefTracker.tsx             # Captures ?ref= for social tracking
 │   │   ├── CTABanner.tsx
 │   │   ├── HeroSection.tsx
 │   │   └── ...
 │   │
 │   └── generated/
-│       └── prisma/                   # Auto-generated Prisma client (do not edit)
+│       └── prisma/                    # Auto-generated Prisma client — DO NOT EDIT
+│           └── runtime/
 │
 ├── lib/
-│   └── prisma.ts                     # Prisma singleton client
+│   └── prisma.ts                      # Prisma singleton (driver adapter wired here)
 │
 ├── prisma/
-│   └── schema.prisma                 # Database schema
+│   └── schema.prisma                  # DB models: Announcement, SocialTraffic, BonusContent
+├── prisma.config.ts                   # Prisma 7 config — url/directUrl live here, not schema
 │
-├── prisma.config.ts                  # Prisma 7 config (loads .env.local)
-├── middleware.ts                     # Admin auth guard + upstream proxy
-├── data/                             # Legacy JSON files (no longer used)
-└── public/                           # Static assets
+├── middleware.ts                      # Admin auth guard + upstream portal proxy
+│
+├── data/                              # Legacy JSON snapshots — superseded by Neon, unused
+│
+├── public/                            # Static assets
+│   ├── favicon/                       # Full favicon + manifest set
+│   ├── advantages/  awards/  bonus/   # Page-specific imagery (svg/webp/png)
+│   ├── accounttype/  copyTrading/
+│   ├── instruments/  payments/  flags/
+│   └── ...
+│
+├── next.config.ts                     # cacheComponents flag, top-level turbopack config
+├── eslint.config.mjs
+├── tsconfig.json
+├── vercel.json
+├── AGENTS.md                          # Next.js 16 breaking-change primer for agents
+└── CLAUDE.md                          # Claude Code guidance + design system rules
 ```
 
 ---
