@@ -6,7 +6,7 @@ import { Gauge, Globe, TrendingUp, Gift } from 'lucide-react'
 const STATS = [
   { Icon: Gauge,      value: '0 Pips',  label: 'Ultra Low Spreads'   },
   { Icon: Globe,      value: '300+',    label: 'Trading Instruments' },
-  { Icon: TrendingUp, value: '1:5000',  label: 'Maximum Leverage'    },
+  { Icon: TrendingUp, value: '1:1000',  label: 'Maximum Leverage'    },
   { Icon: Gift,       value: '$500',    label: 'Welcome Bonus'       },
 ]
 
