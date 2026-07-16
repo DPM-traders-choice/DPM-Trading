@@ -147,7 +147,7 @@ export default function HeroSection() {
         <div className="shrink-0 pt-24 md:pt-36" />
 
         <div className="flex-1 flex flex-col justify-center pt-4 pb-24">
-          <div className="max-w-345 mx-auto w-full px-6 md:px-12">
+          <div className="max-w-345 mx-auto w-full px-8 md:px-12">
 
             {/* Slide content — auto height on mobile, fixed on desktop */}
             <div className="relative lg:h-[clamp(480px,56vh,580px)]">
