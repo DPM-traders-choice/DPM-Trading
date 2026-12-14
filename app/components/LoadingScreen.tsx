@@ -74,6 +74,7 @@ export default function LoadingScreen() {
       `}</style>
 
       <div
+        data-site-loading={exit ? undefined : 'active'}
         className="fixed inset-0 z-200 bg-[#0B111E] flex items-center justify-center"
         style={exit ? {
           animation: 'panel-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards',

@@ -91,7 +91,10 @@ const NAV_ITEMS: NavItem[] = [
     label:  'Promotions',
     href:   '#',
     columns: [
-      [{ label: 'Welcome Bonus', href: '/promotions/welcome-bonus' }],
+      [
+        { label: 'Welcome Bonus', href: '/promotions/welcome-bonus' },
+        { label: 'Demo content', href: '/promotions/demo-content' },
+      ],
     ],
   },
   {
@@ -239,7 +242,7 @@ export default function Header() {
     '/partners',
     '/partner',
   ]
-  const SCROLL_WHITE_PAGES = ['/trading/account-types']
+  const SCROLL_WHITE_PAGES = ['/trading/account-types', '/promotions/demo-content']
   const isLight = LIGHT_PAGES.some(p => pathname === p || pathname.startsWith(p + '/'))
   const isWhite = isLight || (pathname === '/' && scrolled) || (SCROLL_WHITE_PAGES.some(p => pathname === p || pathname.startsWith(p + '/')) && scrolled)
 

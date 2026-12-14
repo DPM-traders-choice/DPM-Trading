@@ -20,6 +20,7 @@ const NAV = [
     heading: 'Promotions',
     links: [
       { label: 'Welcome Bonus', href: '/promotions/welcome-bonus' },
+      { label: 'Demo content', href: '/promotions/demo-content' },
       { label: 'Copy Trading',  href: '/copy-trading' },
     ],
   },
